@@ -19,6 +19,9 @@ $RED    = "$ESC[31m"
 $YELLOW = "$ESC[33m"
 $GREEN  = "$ESC[32m"
 $RESET  = "$ESC[0m"
+$BLINK  = "$ESC[5m"
+
+$CompactWarningThreshold = 70
 
 function Get-ColorForPct($p) {
     if ($p -ge 80) { return $RED }
@@ -40,8 +43,15 @@ if ($null -eq $model) { $model = "Claude" }
 $pct = [math]::Floor([double]$pct)
 $filled = [math]::Floor($pct / 10)
 $empty  = 10 - $filled
-$bar = ('#' * $filled) + ('-' * $empty)
 $ctxColor = Get-ColorForPct $pct
+
+if ($pct -ge $CompactWarningThreshold) {
+    # Native terminal blink attribute (\e[5m). Support varies by terminal;
+    # some ignore it and just render the text in solid red instead.
+    $bar = "${BLINK}${RED}COMPACT RECOMMENDED!${RESET}"
+} else {
+    $bar = ('#' * $filled) + ('-' * $empty)
+}
 
 # --- Per-repo branch, dirty flag, ahead/behind ---
 function Get-RepoLabel($repoPath) {
