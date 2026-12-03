@@ -1,0 +1,17 @@
+# Manual alternative to `codex mcp add` + /experimental + /statusline.
+# Merge into ~/.codex/config.toml (Windows: %USERPROFILE%\.codex\config.toml).
+
+[features]
+tui_extensions_statusline = true   # "Custom status line" in /experimental
+
+[mcp_servers.codex-statusline]
+command = "python"
+args = ["-u", "C:\path\to\statusline.py"]   # Linux/macOS: "python3", "/path/to/statusline.py"
+
+# Optional: track repos here instead of editing REPOS in statusline.py
+# (";"-separated on Windows, ":"-separated on Linux/macOS).
+# [mcp_servers.codex-statusline.env]
+# CODEX_STATUSLINE_REPOS = "C:\path\to\repo-one;C:\path\to\repo-two"
+
+[tui]
+status_line_provider = { server = "codex-statusline", tool = "statusline" }
